@@ -1,7 +1,7 @@
 # WordPress e MySQL su Kubernetes
 
 Laboratorio per la challenge L2 di Kiratech. Ho scelto WordPress perché nella mia precedente esperienza lavorativa mi è capitato di occuparmi della sua configurazione e di risolvere alcuni problemi legati al suo funzionamento.
-Per la challenge ho voluto approfondire il troubleshooting su Kubernetes, simulando due guasti che rendevano il sito irrangiungibile.
+Per la challenge ho voluto approfondire il troubleshooting su Kubernetes, simulando due guasti che rendevano il sito irraggiungibile.
 
 Ho adattato l’esempio Kubernetes di WordPress con volumi persistenti a un cluster k3d locale. Il progetto usa immagini container esistenti, un namespace dedicato, manifest gestiti con Kustomize e un Ingress Traefik.
 
@@ -28,11 +28,11 @@ Le requests e i limits di cpu e memoria sono stati configurati sulla base dei co
 
 Occorrono Git, Docker Desktop avviato con container Linux, k3d, kubectl e la porta locale `8080` libera. Eseguire i comandi in PowerShell.
 
-**1. Clonare il repository.** Sostituire `URL_DEL_REPOSITORY` con l’URL disponibile nel menu **Code** di GitHub. I comandi successivi partono dalla radice del progetto.
+**1. Clonare il repository.**
 
 ```powershell
-git clone URL_DEL_REPOSITORY kiratech-wordpress-lab
-cd kiratech-wordpress-lab
+git clone https://github.com/nickcovitti/challenge-kiratech
+cd challenge-kiratech
 ```
 
 **2. Creare il cluster.** La configurazione in `k3d/k3d-config.yaml` collega la porta locale `8080` alla porta `80` del load balancer. Attendere che i nodi risultino `Ready` e verificare che Docker mostri `127.0.0.1:8080`.
