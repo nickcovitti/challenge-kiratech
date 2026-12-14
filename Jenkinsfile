@@ -17,6 +17,9 @@ pipeline {
     environment {
         NAMESPACE = 'wordpress'
         KUSTOMIZE_PATH = 'k8s/base'
+        KUBECONFIG_ID = 'kubeconfig-kiratech-test'
+        WORDPRESS_HOST = 'localhost:8080'
+        HEALTH_CHECK_PATH = '/wp-login.php'
     }
 
     stages {
@@ -33,7 +36,7 @@ pipeline {
             steps {
                 withCredentials([
                     file(
-                        credentialsId: 'kubeconfig-kiratech-test',
+                        credentialsId: env.KUBECONFIG_ID,
                         variable: 'KUBECONFIG'
                     )
                 ]) {
@@ -53,7 +56,7 @@ pipeline {
             steps {
                 withCredentials([
                     file(
-                        credentialsId: 'kubeconfig-kiratech-test',
+                        credentialsId: env.KUBECONFIG_ID,
                         variable: 'KUBECONFIG'
                     )
                 ]) {
@@ -72,7 +75,7 @@ pipeline {
             steps {
                 withCredentials([
                     file(
-                        credentialsId: 'kubeconfig-kiratech-test',
+                        credentialsId: env.KUBECONFIG_ID,
                         variable: 'KUBECONFIG'
                     )
                 ]) {
@@ -88,6 +91,60 @@ pipeline {
                 }
             }
         }
+
+        stage('Health Check') {
+            when {
+                expression { params.DEPLOY }
+            }
+
+            steps {
+                withCredentials([
+                    file(
+                        credentialsId: env.KUBECONFIG_ID,
+                        variable: 'KUBECONFIG'
+                    )
+                ]) {
+                    sh '''
+                        API_SERVER=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
+
+                        LB_HOST=$(echo "$API_SERVER" | cut -d '/' -f 3 | cut -d ':' -f 1)
+
+                        HEALTH_URL="http://${LB_HOST}${HEALTH_CHECK_PATH}"
+
+                        echo "Health Check URL: $HEALTH_URL"
+
+                        for i in 1 2 3 4 5; do
+
+                            echo "Tentativo $i/5"
+
+                            HTTP_CODE=$(curl -sS \
+                                --connect-timeout 5 \
+                                --max-time 10 \
+                                -o /dev/null \
+                                -w "%{http_code}" \
+                                -H "Host: $WORDPRESS_HOST" \
+                                "$HEALTH_URL") || HTTP_CODE="000"
+
+                            echo "HTTP Status: $HTTP_CODE"
+
+                            if [ "$HTTP_CODE" = "200" ]; then
+                                echo "WordPress raggiungibile correttamente"
+                                exit 0
+                            fi
+
+                            if [ "$i" -lt 5 ]; then
+                                sleep 10
+                            fi
+
+                        done    
+
+                        echo "Health Check fallito"
+                        exit 1
+                    '''
+                }
+            }
+        }                                                                                                                                                                                                       
+                                                                                                       
     }
 
     post {
