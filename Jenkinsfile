@@ -17,7 +17,7 @@ pipeline {
     environment {
         NAMESPACE = 'wordpress'
         KUSTOMIZE_PATH = 'k8s/base'
-        KUBECONFIG_ID = 'kubeconfig-kiratech-test'
+        KUBECONFIG_ID = 'kubeconfig-kiratech'
         WORDPRESS_HOST = 'localhost:8080'
         HEALTH_CHECK_PATH = '/wp-login.php'
     }
