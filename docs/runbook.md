@@ -107,7 +107,7 @@ kubectl -n wordpress describe service mysql
 
 Verificare la presenza degli endpoint associati al Service.
 
-In assenza di pod pod MySQL disponibili, il Service non dispone di destinazioni pronte per le connessioni.
+In assenza di pod MySQL disponibili, il Service non dispone di destinazioni pronte per le connessioni.
 
 #### Step 4 - Analisi dei log applicativi
 

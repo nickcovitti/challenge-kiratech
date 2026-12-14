@@ -5,10 +5,4 @@ namespace: wordpress
 resources:
   - namespace.yaml
   - mysql-secret.yaml
-  - mysql-pvc.yaml
-  - mysql-deployment.yaml
-  - mysql-service.yaml
-  - wordpress-pvc.yaml
-  - wordpress-deployment.yaml
-  - wordpress-service.yaml
-  - wordpress-ingress.yaml
+  - base/
