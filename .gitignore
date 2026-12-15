@@ -1,1 +1,19 @@
+# Kubernetes Secrets
 /k8s/mysql-secret.yaml
+
+# Kubernetes credentials
+jenkins-kubeconfig.yaml
+*.kubeconfig
+.kube/
+
+# Enviroment variables
+.env 
+.env.*
+!.env.example
+
+# Jenkins data
+jenkins/jenkins_home/
+
+# Logs
+*.log
+

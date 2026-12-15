@@ -1,0 +1,23 @@
+name: jenkins-lab
+
+services:
+  jenkins:
+    build: .
+    image: jenkins-custom:1.0
+    container_name: jenkins
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks:
+      - default
+      - k3d-network
+
+volumes:
+  jenkins_home:
+
+networks:
+  k3d-network:
+    external: true
+    name: k3d-kiratech-wp
